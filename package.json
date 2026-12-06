@@ -1,0 +1,19 @@
+{
+  "name": "tactical-2v2-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@tactical/shared",
+    "build:server": "npm run build --workspace=@tactical/server",
+    "build:client": "npm run build --workspace=@tactical/client",
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "typecheck": "npm run build:shared && npm run typecheck --workspace=@tactical/shared && npm run typecheck --workspace=@tactical/server && npm run typecheck --workspace=@tactical/client",
+    "test": "npm run test --workspace=@tactical/shared && npm run test --workspace=@tactical/server && npm run test --workspace=@tactical/client",
+    "bench": "npm run build:shared && npm run bench --workspace=@tactical/server",
+    "dev:client": "npm run dev --workspace=@tactical/client",
+    "dev:server": "npm run dev --workspace=@tactical/server"
+  }
+}

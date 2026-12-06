@@ -1,0 +1,23 @@
+name: Auto Deploy to Cloud Server
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    # 仅当仓库 Variables 中设置了 ENABLE_AUTO_DEPLOY=true 时才自动部署，避免未配置服务器密钥前误报失败
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and rebuild on remote server via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            cd /opt/tactical-2v2
+            sudo bash scripts/deploy.sh

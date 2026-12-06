@@ -1,0 +1,22 @@
+{
+  "name": "@tactical/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "esbuild src/__tests__/networkSession.test.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-test/networkSession.test.mjs && node --test dist-test/networkSession.test.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tactical/shared": "*",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}
